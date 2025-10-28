@@ -93,6 +93,7 @@ export default function Home() {
   const getNewVideo = () => {
     dispatch({ type: Actions.SET_API_KEYS, payload: { apiKey: apiKey } });
   };
+  const handleUpload = async (e) => { const file = e.target.files[0]; if (!file) return; const form = new FormData(); form.append('file', file); const res = await fetch('https://api.cloudflare.com/client/v4/accounts/YOUR_ACCOUNT_ID/stream', { method: 'POST', headers: { Authorization: 'Bearer YOUR_STREAM_TOKEN' }, body: form }); const data = await res.json(); alert('Uploaded! Video ID: ' + data.result.uid); };
 
   return (
     <div>
@@ -116,7 +117,8 @@ export default function Home() {
             handleApikey={handleApikey}
             getVideos={getNewVideo}
           />
-
+<input type=file accept=video/ onChange={handleUpload} />
+              
           <Tags
             tags={tags}
             activeTag={activeTag}
